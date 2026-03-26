@@ -29,7 +29,8 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',
-      "prettier/prettier": ["error", { endOfLine: "auto" }],
+      '@typescript-eslint/require-await': 'off', //agregue yo para que me deje usar async/await sin BBD
+      'prettier/prettier': ['error', { endOfLine: 'auto' }],
     },
   },
 );
