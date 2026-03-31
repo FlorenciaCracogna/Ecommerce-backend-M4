@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard } from 'src/auth/guards/auth.guard';
+import { User } from './user.entity';
 
 @Controller('users')
 export class UsersController {
@@ -35,9 +36,8 @@ export class UsersController {
   }
 
   @Post()
-  createUser(@Body() user: any) {
+  createUser(@Body() user: Partial<User>) {
     //VALIDACIONES
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const { name, email, password, phone, address } = user;
     if (!name || !email || !password || !phone || !address)
       return 'Los campos nombre, email, contraseña, telefono y dirección son obligatorios';
@@ -47,7 +47,7 @@ export class UsersController {
 
   @Put(':id')
   @UseGuards(AuthGuard)
-  updateUser(@Param('id') id: string, @Body() userData: any) {
+  updateUser(@Param('id') id: string, @Body() userData: Partial<User>) {
     //VALIDACIONES
     if ('name' in userData || 'email' in userData || 'password' in userData)
       return 'El nombre, email y contraseña no se pueden modificar';

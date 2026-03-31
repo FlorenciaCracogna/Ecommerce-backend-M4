@@ -1,11 +1,28 @@
 import { Injectable } from '@nestjs/common';
-import { Product, ProductsRepository } from './products.repository';
+import { ProductsRepository } from './products.repository';
+import { Product } from './products.entity';
 
 @Injectable()
 export class ProductsService {
   constructor(private readonly productsRepository: ProductsRepository) {}
 
-  getProducts(): Promise<Product[]> {
-    return this.productsRepository.getProducts();
+  getAllProducts(validPage: number, validLimit: number) {
+    return this.productsRepository.getAllProducts(validPage, validLimit);
+  }
+
+  getProductsById(id: string) {
+    return this.productsRepository.getProductById(id);
+  }
+
+  createProduct(product: Partial<Product>) {
+    return this.productsRepository.createProduct(product);
+  }
+
+  updateProduct(id: string, productData: Partial<Product>) {
+    return this.productsRepository.updateProduct(id, productData);
+  }
+
+  deleteProduct(id: string) {
+    return this.productsRepository.deleteProduct(id);
   }
 }
