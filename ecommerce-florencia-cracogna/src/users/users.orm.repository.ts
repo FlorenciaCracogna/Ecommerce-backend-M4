@@ -1,0 +1,68 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { User } from './user.entity';
+import { Repository } from 'typeorm';
+
+@Injectable()
+export class UsersOrmRepository {
+  constructor(
+    @InjectRepository(User)
+    private readonly ormUsersRepository: Repository<User>,
+  ) {}
+
+  async getAllUsers(validPage: number, validLimit: number) {
+    const skip = (validPage - 1) * validLimit;
+    const users = await this.ormUsersRepository.find({
+      skip,
+      take: validLimit,
+    });
+
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    return users.map(({ password, ...usersNoPassword }) => usersNoPassword);
+  }
+
+  async getUserById(id: string) {
+    const user = await this.ormUsersRepository.findOne({
+      where: { id },
+    });
+    if (!user) return `Usuario con id: ${id} no encontrado`;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, ...usersNoPassword } = user;
+    return usersNoPassword;
+  }
+
+  async getUserByEmail(email: string) {
+    const user = await this.ormUsersRepository.findOne({
+      where: { email },
+    });
+    return user;
+  }
+
+  async createUser(userData: Partial<User>) {
+    const newUser = this.ormUsersRepository.create(userData);
+    return await this.ormUsersRepository.save(newUser);
+  }
+
+  async updateUser(id: string, userData: any) {
+    const user = await this.ormUsersRepository.findOne({
+      where: { id },
+    });
+    if (!user) {
+      throw new Error(`Usuario con id: ${id} no encontrado`);
+    }
+    Object.assign(user, userData);
+    await this.ormUsersRepository.save(user);
+    return id;
+  }
+
+  async deleteUser(id: string) {
+    const user = await this.ormUsersRepository.findOne({
+      where: { id },
+    });
+    if (!user) {
+      throw new Error(`Usuario con id: ${id} no encontrado`);
+    }
+    await this.ormUsersRepository.remove(user);
+    return id;
+  }
+}

@@ -8,10 +8,10 @@ export class AuthService {
     return 'Acá podes ver todas las autenticaciones';
   }
 
-  signIn(email: string, password: string) {
+  async signIn(email: string, password: string) {
     if (!email || !password) return 'Email o password incorrectos';
 
-    const foundUser = this.usersRepository.getUserByEmail(email);
+    const foundUser = await this.usersRepository.getUserByEmail(email);
 
     if (!foundUser) return 'Email o password incorrectos';
 
