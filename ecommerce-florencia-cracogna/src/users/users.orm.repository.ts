@@ -24,11 +24,26 @@ export class UsersOrmRepository {
   async getUserById(id: string) {
     const user = await this.ormUsersRepository.findOne({
       where: { id },
+      relations: {
+        orders: true,
+      },
     });
+
     if (!user) return `Usuario con id: ${id} no encontrado`;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { password, ...usersNoPassword } = user;
-    return usersNoPassword;
+
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      address: user.address,
+      phone: user.phone,
+      country: user.country,
+      city: user.city,
+      orders: user.orders.map((order) => ({
+        id: order.id,
+        date: order.date,
+      })),
+    };
   }
 
   async getUserByEmail(email: string) {
@@ -43,7 +58,7 @@ export class UsersOrmRepository {
     return await this.ormUsersRepository.save(newUser);
   }
 
-  async updateUser(id: string, userData: any) {
+  async updateUser(id: string, userData: Partial<User>) {
     const user = await this.ormUsersRepository.findOne({
       where: { id },
     });
