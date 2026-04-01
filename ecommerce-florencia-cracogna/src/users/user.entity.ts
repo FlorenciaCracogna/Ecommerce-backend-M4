@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Order } from 'src/orders/orders.entity';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({
   name: 'users',
@@ -50,6 +51,7 @@ export class User {
     nullable: false,
   })
   city: string;
-}
 
-// orders_id: Relación 1:N con orders.
+  @OneToMany(() => Order, (order) => order.user)
+  orders: Order[];
+}

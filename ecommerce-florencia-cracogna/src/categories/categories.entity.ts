@@ -18,5 +18,3 @@ export class Category {
   @OneToMany(() => Product, (product) => product.category)
   products: Product[];
 }
-
-// Relación: N:1 con products.

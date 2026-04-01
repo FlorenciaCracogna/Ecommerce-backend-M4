@@ -1,5 +1,12 @@
 import { Category } from 'src/categories/categories.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { OrderDetail } from 'src/orderDetails/orderDetails.entity';
+import {
+  Column,
+  Entity,
+  ManyToMany,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity({
   name: 'products',
@@ -45,8 +52,7 @@ export class Product {
     nullable: false,
   })
   category: Category;
+
+  @ManyToMany(() => OrderDetail, (orderDetail) => orderDetail.products)
+  orderDetails: OrderDetail[];
 }
-
-// category_id  (Relación 1:N).
-
-// Relación N:N con orderDetails.
