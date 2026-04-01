@@ -33,6 +33,11 @@ export class ProductsController {
     return this.productsService.getProductsById(id);
   }
 
+  @Post('seeder')
+  seedProducts() {
+    return this.productsService.addProducts();
+  }
+
   @Post()
   @UseGuards(AuthGuard)
   createProduct(@Body() product: Partial<Product>) {

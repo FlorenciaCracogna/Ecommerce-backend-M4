@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Product } from 'src/products/products.entity';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({
   name: 'categories',
@@ -13,6 +14,9 @@ export class Category {
     unique: true,
   })
   name: string;
+
+  @OneToMany(() => Product, (product) => product.category)
+  products: Product[];
 }
 
 // Relación: N:1 con products.

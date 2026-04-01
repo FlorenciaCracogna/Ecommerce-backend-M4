@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { ProductsRepository } from './products.repository';
 import { Product } from './products.entity';
+import productsData from '../utils/products.json';
+import { SeedProduct } from './products-seeder.interface';
 
 @Injectable()
 export class ProductsService {
@@ -24,5 +26,11 @@ export class ProductsService {
 
   deleteProduct(id: string) {
     return this.productsRepository.deleteProduct(id);
+  }
+
+  async addProducts() {
+    return await this.productsRepository.addProducts(
+      productsData as SeedProduct[],
+    );
   }
 }
