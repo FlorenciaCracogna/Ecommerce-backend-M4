@@ -18,6 +18,6 @@ const config = {
   migrations: ['dist/migrations/*{.js,.ts}'],
 };
 
-export default registerAs('typeorm', () => config);
+export default registerAs('typeorm', () => config); //REGISTRAMOS EL OBJETO DE CONFIGURACION
 
 export const connectionSource = new DataSource(config as DataSourceOptions);

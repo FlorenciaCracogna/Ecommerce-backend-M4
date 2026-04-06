@@ -20,7 +20,7 @@ import typeOrmConfig from './config/typeOrm';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        return configService.getOrThrow('typeorm');
+        return configService.get('typeorm')!;
       },
     }),
     UsersModule,

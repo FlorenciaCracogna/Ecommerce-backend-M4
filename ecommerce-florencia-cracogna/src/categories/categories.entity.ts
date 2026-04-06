@@ -9,6 +9,7 @@ export class Category {
   id: string;
 
   @Column({
+    type: 'varchar',
     length: 50,
     nullable: false,
     unique: true,
