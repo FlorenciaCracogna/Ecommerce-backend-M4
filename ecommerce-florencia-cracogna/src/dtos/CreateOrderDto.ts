@@ -1,0 +1,21 @@
+import { Type } from 'class-transformer';
+import {
+  ArrayMinSize,
+  IsArray,
+  IsNotEmpty,
+  IsUUID,
+  ValidateNested,
+} from 'class-validator';
+import { ProductOrderDto } from './ProductOrderDto';
+
+export class CreateOrderDto {
+  @IsNotEmpty({ message: 'El userId es obligatorio' })
+  @IsUUID('4', { message: 'El userId debe ser un UUID válido' })
+  userId: string;
+
+  @IsArray({ message: 'Products debe ser un array' })
+  @ArrayMinSize(1, { message: 'Debe haber al menos un producto' })
+  @ValidateNested({ each: true })
+  @Type(() => ProductOrderDto)
+  products: ProductOrderDto[];
+}

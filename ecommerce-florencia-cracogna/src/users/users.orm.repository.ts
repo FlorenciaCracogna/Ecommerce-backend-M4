@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './user.entity';
 import { Repository } from 'typeorm';
+import { CreateUserDto } from 'src/dtos/CreateUserDto';
+import { UpdateUserDto } from 'src/dtos/UpdateUserDto';
 
 @Injectable()
 export class UsersOrmRepository {
@@ -53,12 +55,12 @@ export class UsersOrmRepository {
     return user;
   }
 
-  async createUser(userData: Partial<User>) {
+  async createUser(userData: CreateUserDto) {
     const newUser = this.ormUsersRepository.create(userData);
     return await this.ormUsersRepository.save(newUser);
   }
 
-  async updateUser(id: string, userData: Partial<User>) {
+  async updateUser(id: string, userData: UpdateUserDto) {
     const user = await this.ormUsersRepository.findOne({
       where: { id },
     });

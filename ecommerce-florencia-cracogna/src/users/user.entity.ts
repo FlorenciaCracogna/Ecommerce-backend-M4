@@ -32,7 +32,7 @@ export class User {
     length: 20,
     nullable: false,
   })
-  phone: string;
+  phone: number;
 
   @Column({
     length: 50,

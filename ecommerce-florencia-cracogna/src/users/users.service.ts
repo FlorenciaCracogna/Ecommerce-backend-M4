@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { UsersRepository } from './users.repository';
-import { User } from './user.entity';
+import { CreateUserDto } from 'src/dtos/CreateUserDto';
+import { UpdateUserDto } from 'src/dtos/UpdateUserDto';
 
 @Injectable()
 export class UsersService {
@@ -14,11 +15,11 @@ export class UsersService {
     return this.usersRepository.getUserById(id);
   }
 
-  createUser(user: Partial<User>) {
+  createUser(user: CreateUserDto) {
     return this.usersRepository.createUser(user);
   }
 
-  updateUser(id: string, userData: Partial<User>) {
+  updateUser(id: string, userData: UpdateUserDto) {
     return this.usersRepository.updateUser(id, userData);
   }
 

@@ -11,7 +11,8 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard } from 'src/auth/guards/auth.guard';
-import { User } from './user.entity';
+import { CreateUserDto } from 'src/dtos/CreateUserDto';
+import { UpdateUserDto } from 'src/dtos/UpdateUserDto';
 
 @Controller('users')
 export class UsersController {
@@ -36,21 +37,13 @@ export class UsersController {
   }
 
   @Post()
-  createUser(@Body() user: Partial<User>) {
-    //VALIDACIONES
-    const { name, email, password, phone, address } = user;
-    if (!name || !email || !password || !phone || !address)
-      return 'Los campos nombre, email, contraseña, telefono y dirección son obligatorios';
-
+  createUser(@Body() user: CreateUserDto) {
     return this.usersService.createUser(user);
   }
 
   @Put(':id')
   @UseGuards(AuthGuard)
-  updateUser(@Param('id') id: string, @Body() userData: Partial<User>) {
-    //VALIDACIONES
-    if ('name' in userData || 'email' in userData || 'password' in userData)
-      return 'El nombre, email y contraseña no se pueden modificar';
+  updateUser(@Param('id') id: string, @Body() userData: UpdateUserDto) {
     return this.usersService.updateUser(id, userData);
   }
 

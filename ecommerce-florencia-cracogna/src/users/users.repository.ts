@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { UsersOrmRepository } from './users.orm.repository';
-import { User } from './user.entity';
+import { CreateUserDto } from 'src/dtos/CreateUserDto';
+import { UpdateUserDto } from 'src/dtos/UpdateUserDto';
 
 @Injectable()
 export class UsersRepository {
@@ -18,12 +19,12 @@ export class UsersRepository {
     return await this.usersOrmRepository.getUserByEmail(email);
   }
 
-  async createUser(userData: Partial<User>) {
+  async createUser(userData: CreateUserDto) {
     const user = await this.usersOrmRepository.createUser(userData);
     return user.id;
   }
 
-  async updateUser(id: string, userData: Partial<User>) {
+  async updateUser(id: string, userData: UpdateUserDto) {
     return await this.usersOrmRepository.updateUser(id, userData);
   }
 

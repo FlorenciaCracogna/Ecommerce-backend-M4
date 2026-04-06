@@ -1,0 +1,59 @@
+import { Type } from 'class-transformer';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  Length,
+  Matches,
+} from 'class-validator';
+
+export class CreateUserDto {
+  @IsNotEmpty({ message: 'El nombre es obligatorio' })
+  @IsString({ message: 'El nombre debe ser un texto' })
+  @Length(3, 80, {
+    message: 'El nombre debe tener entre 3 y 80 caracteres',
+  })
+  name: string;
+
+  @IsNotEmpty({ message: 'El email es obligatorio' })
+  @IsEmail({}, { message: 'El email debe tener un formato válido' })
+  email: string;
+
+  @IsNotEmpty({ message: 'La contraseña es obligatoria' })
+  @IsString({ message: 'La contraseña debe ser un texto' })
+  @Length(8, 15, {
+    message: 'La contraseña debe tener entre 8 y 15 caracteres',
+  })
+  @Matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).+$/, {
+    message:
+      'La contraseña debe tener al menos una minúscula, una mayúscula, un número y un caracter especial (!@#$%^&*)',
+  })
+  password: string;
+
+  @IsNotEmpty({ message: 'La dirección es obligatoria' })
+  @IsString({ message: 'La dirección debe ser un texto' })
+  @Length(3, 80, {
+    message: 'La dirección debe tener entre 3 y 80 caracteres',
+  })
+  address: string;
+
+  @IsNotEmpty({ message: 'El teléfono es obligatorio' })
+  @Type(() => Number)
+  @IsNumber({}, { message: 'El teléfono debe ser un número' })
+  phone: number;
+
+  @IsNotEmpty({ message: 'El país es obligatorio' })
+  @IsString({ message: 'El país debe ser un texto' })
+  @Length(5, 20, {
+    message: 'El país debe tener entre 5 y 20 caracteres',
+  })
+  country: string;
+
+  @IsNotEmpty({ message: 'La ciudad es obligatoria' })
+  @IsString({ message: 'La ciudad debe ser un texto' })
+  @Length(5, 20, {
+    message: 'La ciudad debe tener entre 5 y 20 caracteres',
+  })
+  city: string;
+}

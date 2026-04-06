@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CreateOrderDto } from './create-order.dto';
+import { CreateOrderDto } from 'src/dtos/CreateOrderDto';
 import { OrdersRepository } from './orders.repository';
 
 @Injectable()
