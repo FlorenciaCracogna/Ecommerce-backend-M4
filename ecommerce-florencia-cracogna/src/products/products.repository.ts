@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { ProductsOrmRepository } from './products.orm.repository';
-import { Product } from './products.entity';
-import { SeedProduct } from './products-seeder.interface';
+import { SeedProduct } from './dto/ProductSeeder.dto';
+import { CreateProductDto } from './dto/CreateProduct.dto';
+import { UpdateProductDto } from './dto/UpdateProduct.dto';
 
 @Injectable()
 export class ProductsRepository {
@@ -15,12 +16,12 @@ export class ProductsRepository {
     return this.productsOrmRepository.getProductById(id);
   }
 
-  async createProduct(product: Partial<Product>) {
+  async createProduct(product: CreateProductDto) {
     const newProduct = await this.productsOrmRepository.createProduct(product);
     return newProduct.id;
   }
 
-  updateProduct(id: string, productData: Partial<Product>) {
+  updateProduct(id: string, productData: UpdateProductDto) {
     return this.productsOrmRepository.updateProduct(id, productData);
   }
 

@@ -1,9 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { In, Repository } from 'typeorm';
-import { Product } from './products.entity';
+import { Product } from './entities/products.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Category } from 'src/categories/categories.entity';
-import { SeedProduct } from './products-seeder.interface';
+import { Category } from '../categories/entities/categories.entity';
+import { SeedProduct } from './dto/ProductSeeder.dto';
+import { CreateProductDto } from './dto/CreateProduct.dto';
+import { UpdateProductDto } from './dto/UpdateProduct.dto';
 
 @Injectable()
 export class ProductsOrmRepository {
@@ -29,22 +31,24 @@ export class ProductsOrmRepository {
     const product = await this.productsOrmRepository.findOne({
       where: { id },
     });
-    if (!product) return `Producto con id: ${id} no encontrado`;
+    if (!product) {
+      throw new NotFoundException(`Producto con id: ${id} no encontrado`);
+    }
     return product;
   }
 
-  async createProduct(product: Partial<Product>) {
+  async createProduct(product: CreateProductDto) {
     const newProduct = this.productsOrmRepository.create(product);
     return await this.productsOrmRepository.save(newProduct);
   }
 
-  async updateProduct(id: string, productData: Partial<Product>) {
+  async updateProduct(id: string, productData: UpdateProductDto) {
     const product = await this.productsOrmRepository.findOne({
       where: { id },
     });
 
     if (!product) {
-      throw new Error(`Producto con id: ${id} no encontrado`);
+      throw new NotFoundException(`Producto con id: ${id} no encontrado`);
     }
 
     Object.assign(product, productData);
@@ -58,7 +62,7 @@ export class ProductsOrmRepository {
     });
 
     if (!product) {
-      throw new Error(`Producto con id: ${id} no encontrado`);
+      throw new NotFoundException(`Producto con id: ${id} no encontrado`);
     }
     await this.productsOrmRepository.remove(product);
     return id;

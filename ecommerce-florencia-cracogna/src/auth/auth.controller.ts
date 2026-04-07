@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
+import { LoginUserDto } from './dto/LoginUser.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -11,10 +12,8 @@ export class AuthController {
   }
 
   @Post('signin')
-  signIn(@Body() credentials: any) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+  signIn(@Body() credentials: LoginUserDto) {
     const { email, password } = credentials;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     return this.authService.signIn(email, password);
   }
 }

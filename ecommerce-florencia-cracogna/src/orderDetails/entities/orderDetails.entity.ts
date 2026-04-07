@@ -1,5 +1,5 @@
-import { Order } from 'src/orders/orders.entity';
-import { Product } from 'src/products/products.entity';
+import { Order } from '../../orders/entities/orders.entity';
+import { Product } from '../../products/entities/products.entity';
 import {
   Column,
   Entity,
@@ -14,7 +14,7 @@ import {
 })
 export class OrderDetail {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({
     type: 'decimal',
@@ -22,12 +22,12 @@ export class OrderDetail {
     scale: 2,
     nullable: false,
   })
-  price: number;
+  price!: number;
 
   @OneToOne(() => Order, (order) => order.orderDetail)
-  order: Order;
+  order!: Order;
 
   @ManyToMany(() => Product, (product) => product.orderDetails)
   @JoinTable()
-  products: Product[];
+  products!: Product[];
 }

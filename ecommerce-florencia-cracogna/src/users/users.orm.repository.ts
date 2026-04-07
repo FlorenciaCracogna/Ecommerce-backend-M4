@@ -1,9 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { User } from './user.entity';
+import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
-import { CreateUserDto } from 'src/dtos/CreateUserDto';
-import { UpdateUserDto } from 'src/dtos/UpdateUserDto';
+import { CreateUserDto } from './dto/CreateUser.dto';
+import { UpdateUserDto } from './dto/UpdateUser.dto';
 
 @Injectable()
 export class UsersOrmRepository {
@@ -31,7 +31,9 @@ export class UsersOrmRepository {
       },
     });
 
-    if (!user) return `Usuario con id: ${id} no encontrado`;
+    if (!user) {
+      throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
+    }
 
     return {
       id: user.id,
@@ -65,7 +67,7 @@ export class UsersOrmRepository {
       where: { id },
     });
     if (!user) {
-      throw new Error(`Usuario con id: ${id} no encontrado`);
+      throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
     }
     Object.assign(user, userData);
     await this.ormUsersRepository.save(user);
@@ -77,7 +79,7 @@ export class UsersOrmRepository {
       where: { id },
     });
     if (!user) {
-      throw new Error(`Usuario con id: ${id} no encontrado`);
+      throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
     }
     await this.ormUsersRepository.remove(user);
     return id;

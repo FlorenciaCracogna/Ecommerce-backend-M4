@@ -1,5 +1,5 @@
-import { Category } from 'src/categories/categories.entity';
-import { OrderDetail } from 'src/orderDetails/orderDetails.entity';
+import { Category } from '../../categories/entities/categories.entity';
+import { OrderDetail } from '../../orderDetails/entities/orderDetails.entity';
 import {
   Column,
   Entity,
@@ -13,19 +13,19 @@ import {
 })
 export class Product {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({
     length: 50,
     nullable: false,
   })
-  name: string;
+  name!: string;
 
   @Column({
     type: 'text',
     nullable: false,
   })
-  description: string;
+  description!: string;
 
   @Column({
     type: 'decimal',
@@ -33,26 +33,26 @@ export class Product {
     scale: 2,
     nullable: false,
   })
-  price: number;
+  price!: number;
 
   @Column({
     type: 'int',
     nullable: false,
   })
-  stock: number;
+  stock!: number;
 
   @Column({
     type: 'text',
     default:
       'https://img.freepik.com/foto-gratis/signo-ventas-viernes-negro-luz-neon_23-2151833076.jpg?semt=ais_incoming&w=740&q=80',
   })
-  imgUrl: string;
+  imgUrl!: string;
 
   @ManyToOne(() => Category, (category) => category.products, {
     nullable: false,
   })
-  category: Category;
+  category!: Category;
 
   @ManyToMany(() => OrderDetail, (orderDetail) => orderDetail.products)
-  orderDetails: OrderDetail[];
+  orderDetails!: OrderDetail[];
 }

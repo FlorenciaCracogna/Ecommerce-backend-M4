@@ -1,5 +1,5 @@
-import { OrderDetail } from 'src/orderDetails/orderDetails.entity';
-import { User } from 'src/users/user.entity';
+import { OrderDetail } from '../../orderDetails/entities/orderDetails.entity';
+import { User } from '../../users/entities/user.entity';
 import {
   Column,
   Entity,
@@ -14,20 +14,20 @@ import {
 })
 export class Order {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({
     type: 'date',
     nullable: false,
   })
-  date: Date;
+  date!: Date;
 
   @ManyToOne(() => User, (user) => user.orders, { nullable: false })
-  user: User;
+  user!: User;
 
   @OneToOne(() => OrderDetail, (orderDetail) => orderDetail.order, {
     cascade: true,
   })
   @JoinColumn()
-  orderDetail: OrderDetail;
+  orderDetail!: OrderDetail;
 }

@@ -8,10 +8,12 @@ import {
   Put,
   Delete,
   UseGuards,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
-import { Product } from './products.entity';
-import { AuthGuard } from 'src/auth/guards/auth.guard';
+import { AuthGuard } from '../auth/guards/auth.guard';
+import { CreateProductDto } from './dto/CreateProduct.dto';
+import { UpdateProductDto } from './dto/UpdateProduct.dto';
 
 @Controller('products')
 export class ProductsController {
@@ -29,7 +31,7 @@ export class ProductsController {
   }
 
   @Get(':id')
-  getProductById(@Param('id') id: string) {
+  getProductById(@Param('id', ParseUUIDPipe) id: string) {
     return this.productsService.getProductsById(id);
   }
 
@@ -40,31 +42,22 @@ export class ProductsController {
 
   @Post()
   @UseGuards(AuthGuard)
-  createProduct(@Body() product: Partial<Product>) {
-    //VALIDACIONES
-    const { name, description, price, stock } = product;
-    if (!name || !description || !price || !stock) {
-      return 'Los campos de nombre, descripción, precio y stock son obligatorios';
-    }
+  createProduct(@Body() product: CreateProductDto) {
     return this.productsService.createProduct(product);
   }
 
   @Put(':id')
   @UseGuards(AuthGuard)
   updateProduct(
-    @Param('id') id: string,
-    @Body() productData: Partial<Product>,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() productData: UpdateProductDto,
   ) {
-    //VALIDACIONES
-    if ('name' in productData || 'description' in productData) {
-      return 'El nombre y la descripción del producto no se pueden modificar';
-    }
     return this.productsService.updateProduct(id, productData);
   }
 
   @Delete(':id')
   @UseGuards(AuthGuard)
-  deleteProduct(@Param('id') id: string) {
+  deleteProduct(@Param('id', ParseUUIDPipe) id: string) {
     return this.productsService.deleteProduct(id);
   }
 }

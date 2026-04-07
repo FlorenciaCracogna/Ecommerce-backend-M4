@@ -1,4 +1,4 @@
-import { Order } from 'src/orders/orders.entity';
+import { Order } from '../../orders/entities/orders.entity';
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({
@@ -6,52 +6,52 @@ import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 })
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({
     length: 50,
     nullable: false,
   })
-  name: string;
+  name!: string;
 
   @Column({
     length: 50,
     nullable: false,
     unique: true,
   })
-  email: string;
+  email!: string;
 
   @Column({
     length: 20,
     nullable: false,
   })
-  password: string;
+  password!: string;
 
   @Column({
     type: 'varchar',
     length: 20,
     nullable: false,
   })
-  phone: number;
+  phone!: number;
 
   @Column({
     length: 50,
     nullable: false,
   })
-  country: string;
+  country!: string;
 
   @Column({
     type: 'text',
     nullable: false,
   })
-  address: string;
+  address!: string;
 
   @Column({
     length: 50,
     nullable: false,
   })
-  city: string;
+  city!: string;
 
   @OneToMany(() => Order, (order) => order.user)
-  orders: Order[];
+  orders!: Order[];
 }

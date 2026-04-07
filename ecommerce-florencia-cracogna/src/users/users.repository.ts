@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { UsersOrmRepository } from './users.orm.repository';
-import { CreateUserDto } from 'src/dtos/CreateUserDto';
-import { UpdateUserDto } from 'src/dtos/UpdateUserDto';
+import { CreateUserDto } from './dto/CreateUser.dto';
+import { UpdateUserDto } from './dto/UpdateUser.dto';
 
 @Injectable()
 export class UsersRepository {

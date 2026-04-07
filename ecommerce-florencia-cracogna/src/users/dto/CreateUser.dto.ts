@@ -14,11 +14,12 @@ export class CreateUserDto {
   @Length(3, 80, {
     message: 'El nombre debe tener entre 3 y 80 caracteres',
   })
-  name: string;
+  name!: string;
 
   @IsNotEmpty({ message: 'El email es obligatorio' })
+  @IsString({ message: 'El email debe ser un texto' })
   @IsEmail({}, { message: 'El email debe tener un formato válido' })
-  email: string;
+  email!: string;
 
   @IsNotEmpty({ message: 'La contraseña es obligatoria' })
   @IsString({ message: 'La contraseña debe ser un texto' })
@@ -29,31 +30,34 @@ export class CreateUserDto {
     message:
       'La contraseña debe tener al menos una minúscula, una mayúscula, un número y un caracter especial (!@#$%^&*)',
   })
-  password: string;
+  password!: string;
 
   @IsNotEmpty({ message: 'La dirección es obligatoria' })
   @IsString({ message: 'La dirección debe ser un texto' })
   @Length(3, 80, {
     message: 'La dirección debe tener entre 3 y 80 caracteres',
   })
-  address: string;
+  address!: string;
 
   @IsNotEmpty({ message: 'El teléfono es obligatorio' })
   @Type(() => Number)
-  @IsNumber({}, { message: 'El teléfono debe ser un número' })
-  phone: number;
+  @IsNumber(
+    { allowInfinity: false, allowNaN: false },
+    { message: 'El teléfono debe ser un número' },
+  )
+  phone!: number;
 
   @IsNotEmpty({ message: 'El país es obligatorio' })
   @IsString({ message: 'El país debe ser un texto' })
   @Length(5, 20, {
     message: 'El país debe tener entre 5 y 20 caracteres',
   })
-  country: string;
+  country!: string;
 
   @IsNotEmpty({ message: 'La ciudad es obligatoria' })
   @IsString({ message: 'La ciudad debe ser un texto' })
   @Length(5, 20, {
     message: 'La ciudad debe tener entre 5 y 20 caracteres',
   })
-  city: string;
+  city!: string;
 }

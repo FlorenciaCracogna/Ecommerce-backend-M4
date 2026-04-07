@@ -2,10 +2,10 @@ import { Module } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { OrdersController } from './orders.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Order } from './orders.entity';
-import { User } from 'src/users/user.entity';
-import { Product } from 'src/products/products.entity';
-import { OrderDetail } from 'src/orderDetails/orderDetails.entity';
+import { Order } from './entities/orders.entity';
+import { User } from '../users/entities/user.entity';
+import { Product } from '../products/entities/products.entity';
+import { OrderDetail } from '../orderDetails/entities/orderDetails.entity';
 import { OrdersRepository } from './orders.repository';
 import { OrdersOrmRepository } from './orders.orm.repository';
 
