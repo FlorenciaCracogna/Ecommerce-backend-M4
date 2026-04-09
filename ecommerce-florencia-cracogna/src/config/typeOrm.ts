@@ -14,6 +14,7 @@ const config = {
   autoLoadEntities: true,
   synchronize: false,
   logging: true,
+  dropSchema: false,
   entities: ['dist/**/*.entity{.ts,.js}'],
   migrations: ['dist/migrations/*{.js,.ts}'],
 };

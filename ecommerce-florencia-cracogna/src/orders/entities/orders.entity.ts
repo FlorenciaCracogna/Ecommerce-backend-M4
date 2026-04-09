@@ -3,7 +3,6 @@ import { User } from '../../users/entities/user.entity';
 import {
   Column,
   Entity,
-  JoinColumn,
   ManyToOne,
   OneToOne,
   PrimaryGeneratedColumn,
@@ -25,9 +24,6 @@ export class Order {
   @ManyToOne(() => User, (user) => user.orders, { nullable: false })
   user!: User;
 
-  @OneToOne(() => OrderDetail, (orderDetail) => orderDetail.order, {
-    cascade: true,
-  })
-  @JoinColumn()
+  @OneToOne(() => OrderDetail, (orderDetail) => orderDetail.order)
   orderDetail!: OrderDetail;
 }

@@ -3,6 +3,7 @@ import { Product } from '../../products/entities/products.entity';
 import {
   Column,
   Entity,
+  JoinColumn,
   JoinTable,
   ManyToMany,
   OneToOne,
@@ -24,7 +25,10 @@ export class OrderDetail {
   })
   price!: number;
 
-  @OneToOne(() => Order, (order) => order.orderDetail)
+  @OneToOne(() => Order, (order) => order.orderDetail, {
+    nullable: false,
+  })
+  @JoinColumn({ name: 'order_id' })
   order!: Order;
 
   @ManyToMany(() => Product, (product) => product.orderDetails)

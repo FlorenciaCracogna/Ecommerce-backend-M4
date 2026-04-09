@@ -9,6 +9,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { CategoriesModule } from './categories/categories.module';
 import { OrdersModule } from './orders/orders.module';
+import { FilesModule } from './files/files.module';
 import typeOrmConfig from './config/typeOrm';
 
 @Module({
@@ -28,6 +29,7 @@ import typeOrmConfig from './config/typeOrm';
     AuthModule,
     CategoriesModule,
     OrdersModule,
+    FilesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

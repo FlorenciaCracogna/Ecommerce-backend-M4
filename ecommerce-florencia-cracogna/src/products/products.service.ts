@@ -29,9 +29,7 @@ export class ProductsService {
     return this.productsRepository.deleteProduct(id);
   }
 
-  async addProducts() {
-    return await this.productsRepository.addProducts(
-      productsData as SeedProduct[],
-    );
+  addProducts() {
+    return this.productsRepository.addProducts(productsData as SeedProduct[]);
   }
 }

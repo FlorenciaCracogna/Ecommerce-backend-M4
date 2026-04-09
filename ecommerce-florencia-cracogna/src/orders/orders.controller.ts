@@ -14,8 +14,8 @@ export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
   @Get(':id')
-  getOrder(@Param('id', ParseUUIDPipe) id: string) {
-    return this.ordersService.getOrder(id);
+  getOrderById(@Param('id', ParseUUIDPipe) id: string) {
+    return this.ordersService.getOrderById(id);
   }
 
   @Post()

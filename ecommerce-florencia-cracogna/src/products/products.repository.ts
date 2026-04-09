@@ -1,35 +1,129 @@
-import { Injectable } from '@nestjs/common';
-import { ProductsOrmRepository } from './products.orm.repository';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { SeedProduct } from './dto/ProductSeeder.dto';
 import { CreateProductDto } from './dto/CreateProduct.dto';
 import { UpdateProductDto } from './dto/UpdateProduct.dto';
+import { Product } from './entities/products.entity';
+import { In, Repository } from 'typeorm';
+import { Category } from '../categories/entities/categories.entity';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class ProductsRepository {
-  constructor(private readonly productsOrmRepository: ProductsOrmRepository) {}
+  constructor(
+    @InjectRepository(Product)
+    private readonly productsOrmRepository: Repository<Product>,
 
-  getAllProducts(validPage: number, validLimit: number) {
-    return this.productsOrmRepository.getAllProducts(validPage, validLimit);
+    @InjectRepository(Category)
+    private readonly categoriesOrmRepository: Repository<Category>,
+  ) {}
+
+  async getAllProducts(validPage: number, validLimit: number) {
+    const skip = (validPage - 1) * validLimit;
+    const products = await this.productsOrmRepository.find({
+      relations: {
+        category: true,
+      },
+      skip: skip,
+      take: validLimit,
+    });
+
+    return products;
   }
 
-  getProductById(id: string) {
-    return this.productsOrmRepository.getProductById(id);
+  async getProductById(id: string) {
+    const product = await this.productsOrmRepository.findOne({
+      where: { id },
+    });
+    if (!product) {
+      throw new NotFoundException(`Producto con id: ${id} no encontrado`);
+    }
+    return product;
   }
 
   async createProduct(product: CreateProductDto) {
-    const newProduct = await this.productsOrmRepository.createProduct(product);
-    return newProduct.id;
+    const category = await this.categoriesOrmRepository.findOne({
+      where: { id: product.categoryId },
+    });
+    if (!category) {
+      throw new NotFoundException(
+        `La categoría con id ${product.categoryId} no existe`,
+      );
+    }
+
+    const newProduct = this.productsOrmRepository.create({
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      stock: product.stock,
+      imgUrl: product.imgUrl,
+      category,
+    });
+    return await this.productsOrmRepository.save(newProduct);
   }
 
-  updateProduct(id: string, productData: UpdateProductDto) {
-    return this.productsOrmRepository.updateProduct(id, productData);
+  async updateProduct(id: string, productData: UpdateProductDto) {
+    const product = await this.productsOrmRepository.findOne({
+      where: { id },
+    });
+
+    if (!product) {
+      throw new NotFoundException(`Producto con id: ${id} no encontrado`);
+    }
+
+    await this.productsOrmRepository.update(id, productData);
+    return id;
   }
 
-  deleteProduct(id: string) {
-    return this.productsOrmRepository.deleteProduct(id);
+  async deleteProduct(id: string) {
+    const product = await this.productsOrmRepository.findOne({
+      where: { id },
+    });
+
+    if (!product) {
+      throw new NotFoundException(`Producto con id: ${id} no encontrado`);
+    }
+    await this.productsOrmRepository.remove(product);
+    return id;
   }
 
   async addProducts(productsData: SeedProduct[]) {
-    return await this.productsOrmRepository.addProducts(productsData);
+    const names = productsData.map((product) => product.name);
+
+    const existingProducts = await this.productsOrmRepository.find({
+      where: {
+        name: In(names),
+      },
+    });
+
+    const existingNames = existingProducts.map((product) => product.name);
+
+    const productsToSave: Product[] = [];
+
+    for (const productData of productsData) {
+      if (existingNames.includes(productData.name)) continue;
+
+      const category = await this.categoriesOrmRepository.findOne({
+        where: { name: productData.category },
+      });
+
+      if (!category) continue;
+
+      const newProduct = this.productsOrmRepository.create({
+        name: productData.name,
+        description: productData.description,
+        price: productData.price,
+        stock: productData.stock,
+        category,
+      });
+
+      productsToSave.push(newProduct);
+    }
+    if (!productsToSave.length) {
+      return {
+        message:
+          'No se agregaron productos porque ya estaban creados o no tenían categoría válida',
+      };
+    }
+    return await this.productsOrmRepository.save(productsToSave);
   }
 }

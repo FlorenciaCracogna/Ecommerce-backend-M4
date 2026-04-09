@@ -1,34 +1,93 @@
-import { Injectable } from '@nestjs/common';
-import { UsersOrmRepository } from './users.orm.repository';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/CreateUser.dto';
 import { UpdateUserDto } from './dto/UpdateUser.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { User } from './entities/user.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersRepository {
-  constructor(private readonly usersOrmRepository: UsersOrmRepository) {}
+  constructor(
+    @InjectRepository(User)
+    private readonly usersOrmRepository: Repository<User>,
+  ) {}
 
-  async getUsers(validPage: number, validLimit: number) {
-    return await this.usersOrmRepository.getAllUsers(validPage, validLimit);
+  async getAllUsers(validPage: number, validLimit: number) {
+    const skip = (validPage - 1) * validLimit;
+    const users: User[] = await this.usersOrmRepository.find({
+      skip,
+      take: validLimit,
+    });
+
+    return users.map((user) => ({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      address: user.address,
+      phone: user.phone,
+      country: user.country,
+      city: user.city,
+    }));
   }
 
   async getUserById(id: string) {
-    return await this.usersOrmRepository.getUserById(id);
+    const user = await this.usersOrmRepository.findOne({
+      where: { id },
+      relations: {
+        orders: true,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
+    }
+
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      address: user.address,
+      phone: user.phone,
+      country: user.country,
+      city: user.city,
+      orders: user.orders.map((order) => ({
+        id: order.id,
+        date: order.date,
+      })),
+    };
   }
 
   async getUserByEmail(email: string) {
-    return await this.usersOrmRepository.getUserByEmail(email);
+    const user = await this.usersOrmRepository.findOne({
+      where: { email },
+    });
+    return user;
   }
 
   async createUser(userData: CreateUserDto) {
-    const user = await this.usersOrmRepository.createUser(userData);
-    return user.id;
+    const newUser = this.usersOrmRepository.create(userData);
+    return await this.usersOrmRepository.save(newUser);
   }
 
   async updateUser(id: string, userData: UpdateUserDto) {
-    return await this.usersOrmRepository.updateUser(id, userData);
+    const user = await this.usersOrmRepository.findOne({
+      where: { id },
+    });
+    if (!user) {
+      throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
+    }
+    await this.usersOrmRepository.update(id, userData);
+    return id;
   }
 
   async deleteUser(id: string) {
-    return await this.usersOrmRepository.deleteUser(id);
+    const user = await this.usersOrmRepository.findOne({
+      where: { id },
+    });
+    if (!user) {
+      throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
+    }
+    await this.usersOrmRepository.remove(user);
+    return id;
   }
 }

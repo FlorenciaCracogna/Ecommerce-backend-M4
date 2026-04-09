@@ -8,7 +8,7 @@ export class UsersService {
   constructor(private readonly usersRepository: UsersRepository) {}
 
   getUsers(validPage: number, validLimit: number) {
-    return this.usersRepository.getUsers(validPage, validLimit);
+    return this.usersRepository.getAllUsers(validPage, validLimit);
   }
 
   getUserById(id: string) {

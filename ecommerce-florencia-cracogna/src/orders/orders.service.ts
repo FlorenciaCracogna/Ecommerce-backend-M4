@@ -6,8 +6,8 @@ import { OrdersRepository } from './orders.repository';
 export class OrdersService {
   constructor(private readonly ordersRepository: OrdersRepository) {}
 
-  getOrder(id: string) {
-    return this.ordersRepository.getOrder(id);
+  getOrderById(id: string) {
+    return this.ordersRepository.getOrderById(id);
   }
 
   addOrder(orderData: CreateOrderDto) {

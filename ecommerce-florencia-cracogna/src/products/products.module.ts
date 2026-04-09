@@ -4,12 +4,11 @@ import { ProductsController } from './products.controller';
 import { ProductsRepository } from './products.repository';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Product } from './entities/products.entity';
-import { ProductsOrmRepository } from './products.orm.repository';
 import { Category } from '../categories/entities/categories.entity';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Product, Category])],
   controllers: [ProductsController],
-  providers: [ProductsService, ProductsRepository, ProductsOrmRepository],
+  providers: [ProductsService, ProductsRepository],
 })
 export class ProductsModule {}

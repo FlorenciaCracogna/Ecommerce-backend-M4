@@ -7,11 +7,10 @@ import { User } from '../users/entities/user.entity';
 import { Product } from '../products/entities/products.entity';
 import { OrderDetail } from '../orderDetails/entities/orderDetails.entity';
 import { OrdersRepository } from './orders.repository';
-import { OrdersOrmRepository } from './orders.orm.repository';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Order, User, Product, OrderDetail])],
   controllers: [OrdersController],
-  providers: [OrdersService, OrdersRepository, OrdersOrmRepository],
+  providers: [OrdersService, OrdersRepository],
 })
 export class OrdersModule {}
