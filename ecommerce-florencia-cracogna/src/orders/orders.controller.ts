@@ -13,6 +13,11 @@ import { CreateOrderDto } from './dto/CreateOrder.dto';
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
+  @Get()
+  getAllOrder() {
+    return this.ordersService.getAllOrder();
+  }
+
   @Get(':id')
   getOrderById(@Param('id', ParseUUIDPipe) id: string) {
     return this.ordersService.getOrderById(id);

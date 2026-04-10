@@ -23,6 +23,10 @@ export class OrdersRepository {
     private readonly orderDetailsOrmRepository: Repository<OrderDetail>,
   ) {}
 
+  async getAllOrder() {
+    return await this.ordersOrmRepository.find();
+  }
+
   async getOrderById(id: string) {
     const order = await this.ordersOrmRepository.findOne({
       where: { id },

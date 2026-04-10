@@ -1,11 +1,7 @@
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { PickType } from '@nestjs/swagger';
+import { CreateUserDto } from '../../users/dto/CreateUser.dto';
 
-export class LoginUserDto {
-  @IsNotEmpty({ message: 'El email es obligatorio' })
-  @IsEmail({}, { message: 'El email debe tener un formato válido' })
-  email!: string;
-
-  @IsNotEmpty({ message: 'La contraseña es obligatoria' })
-  @IsString({ message: 'La contraseña debe ser un texto' })
-  password!: string;
-}
+export class LoginUserDto extends PickType(CreateUserDto, [
+  'email',
+  'password',
+]) {}

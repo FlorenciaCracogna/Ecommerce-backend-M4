@@ -6,6 +6,10 @@ import { OrdersRepository } from './orders.repository';
 export class OrdersService {
   constructor(private readonly ordersRepository: OrdersRepository) {}
 
+  getAllOrder() {
+    return this.ordersRepository.getAllOrder();
+  }
+
   getOrderById(id: string) {
     return this.ordersRepository.getOrderById(id);
   }
