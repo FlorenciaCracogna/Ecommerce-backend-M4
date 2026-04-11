@@ -82,8 +82,12 @@ export class ProductsRepository {
     if (!product) {
       throw new NotFoundException(`Producto con id: ${id} no encontrado`);
     }
-    await this.productsOrmRepository.remove(product);
-    return id;
+
+    // product.isActive = false;
+
+    await this.productsOrmRepository.save(product);
+
+    return { message: `Producto con id: ${id} desactivado correctamente` };
   }
 
   async addProducts(productsData: SeedProduct[]) {

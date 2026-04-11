@@ -5,14 +5,14 @@ import {
   Get,
   Param,
   ParseUUIDPipe,
-  Post,
+  // Post,
   Put,
   Query,
   UseGuards,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard } from '../auth/guards/auth.guard';
-import { CreateUserDto } from './dto/CreateUser.dto';
+// import { CreateUserDto } from './dto/CreateUser.dto';
 import { UpdateUserDto } from './dto/UpdateUser.dto';
 
 @Controller('users')
@@ -37,10 +37,10 @@ export class UsersController {
     return this.usersService.getUserById(id);
   }
 
-  @Post()
-  createUser(@Body() user: CreateUserDto) {
-    return this.usersService.createUser(user);
-  }
+  // @Post()
+  // createUser(@Body() user: CreateUserDto) {
+  //   return this.usersService.createUser(user);
+  // }
 
   @Put(':id')
   @UseGuards(AuthGuard)

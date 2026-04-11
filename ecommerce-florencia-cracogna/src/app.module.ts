@@ -18,6 +18,7 @@ import { FilesModule } from './files/files.module';
 import typeOrmConfig from './config/typeOrm';
 import { CategoriesService } from './categories/categories.service';
 import { ProductsService } from './products/products.service';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports: [
@@ -37,6 +38,11 @@ import { ProductsService } from './products/products.service';
     CategoriesModule,
     OrdersModule,
     FilesModule,
+    JwtModule.register({
+      global: true,
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: '1h' },
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -87,7 +87,11 @@ export class UsersRepository {
     if (!user) {
       throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
     }
-    await this.usersOrmRepository.remove(user);
-    return id;
+
+    // user.isAvtive = false;
+
+    await this.usersOrmRepository.save(user);
+
+    return { message: `Usuario con id: ${id} desactivado correctamente` };
   }
 }

@@ -5,9 +5,11 @@ import {
   Post,
   Body,
   ParseUUIDPipe,
+  UseGuards,
 } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/CreateOrder.dto';
+import { AuthGuard } from '../auth/guards/auth.guard';
 
 @Controller('orders')
 export class OrdersController {
@@ -19,11 +21,13 @@ export class OrdersController {
   }
 
   @Get(':id')
+  @UseGuards(AuthGuard)
   getOrderById(@Param('id', ParseUUIDPipe) id: string) {
     return this.ordersService.getOrderById(id);
   }
 
   @Post()
+  @UseGuards(AuthGuard)
   addOrder(@Body() orderData: CreateOrderDto) {
     return this.ordersService.addOrder(orderData);
   }

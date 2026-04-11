@@ -28,9 +28,9 @@ export default tseslint.config(
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-floating-promises': 'warn',
-      '@typescript-eslint/no-unsafe-argument': 'warn',
-      '@typescript-eslint/require-await': 'off', //agregue yo para que me deje usar async/await sin BBD
       'prettier/prettier': ['error', { endOfLine: 'auto' }],
+      '@typescript-eslint/no-unsafe-call': 'off', //agregue yo para que me deje usar bcrypt
+      '@typescript-eslint/no-unsafe-member-access': 'off', //agregue yo para que me deje usar bcrypt
     },
   },
 );

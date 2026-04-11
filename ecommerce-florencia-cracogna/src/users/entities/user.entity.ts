@@ -22,7 +22,7 @@ export class User {
   email!: string;
 
   @Column({
-    length: 20,
+    length: 70,
     nullable: false,
   })
   password!: string;
