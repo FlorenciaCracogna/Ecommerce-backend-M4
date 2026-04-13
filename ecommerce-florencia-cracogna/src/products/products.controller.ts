@@ -14,6 +14,9 @@ import { ProductsService } from './products.service';
 import { AuthGuard } from '../auth/guards/auth.guard';
 import { CreateProductDto } from './dto/CreateProduct.dto';
 import { UpdateProductDto } from './dto/UpdateProduct.dto';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { Role } from '../auth/enums/roles.enum';
 
 @Controller('products')
 export class ProductsController {
@@ -47,7 +50,8 @@ export class ProductsController {
   }
 
   @Put(':id')
-  @UseGuards(AuthGuard)
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   updateProduct(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() productData: UpdateProductDto,

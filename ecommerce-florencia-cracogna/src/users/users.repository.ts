@@ -27,6 +27,7 @@ export class UsersRepository {
       phone: user.phone,
       country: user.country,
       city: user.city,
+      isAdmin: user.isAdmin,
     }));
   }
 
@@ -66,7 +67,16 @@ export class UsersRepository {
 
   async createUser(userData: CreateUserDto) {
     const newUser = this.usersOrmRepository.create(userData);
-    return await this.usersOrmRepository.save(newUser);
+    const savedUser = await this.usersOrmRepository.save(newUser);
+    return {
+      id: savedUser.id,
+      name: savedUser.name,
+      email: savedUser.email,
+      address: savedUser.address,
+      phone: savedUser.phone,
+      country: savedUser.country,
+      city: savedUser.city,
+    };
   }
 
   async updateUser(id: string, userData: UpdateUserDto) {
@@ -88,7 +98,7 @@ export class UsersRepository {
       throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
     }
 
-    // user.isAvtive = false;
+    // user.isActive = false;
 
     await this.usersOrmRepository.save(user);
 

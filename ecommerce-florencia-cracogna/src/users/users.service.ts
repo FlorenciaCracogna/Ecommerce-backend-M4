@@ -15,16 +15,6 @@ export class UsersService {
     return this.usersRepository.getUserById(id);
   }
 
-  // async createUser(user: CreateUserDto) {
-  //   const existingUser = await this.usersRepository.getUserByEmail(user.email);
-
-  //   if (existingUser) {
-  //     throw new BadRequestException('Ya existe un usuario con ese email');
-  //   }
-
-  //   return this.usersRepository.createUser(user);
-  // }
-
   updateUser(id: string, userData: UpdateUserDto) {
     return this.usersRepository.updateUser(id, userData);
   }

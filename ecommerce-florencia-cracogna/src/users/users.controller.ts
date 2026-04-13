@@ -14,13 +14,17 @@ import { UsersService } from './users.service';
 import { AuthGuard } from '../auth/guards/auth.guard';
 // import { CreateUserDto } from './dto/CreateUser.dto';
 import { UpdateUserDto } from './dto/UpdateUser.dto';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { Role } from '../auth/enums/roles.enum';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
-  @UseGuards(AuthGuard)
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   getUsers(@Query('page') page?: string, @Query('limit') limit?: string) {
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
@@ -36,11 +40,6 @@ export class UsersController {
   getUserById(@Param('id', ParseUUIDPipe) id: string) {
     return this.usersService.getUserById(id);
   }
-
-  // @Post()
-  // createUser(@Body() user: CreateUserDto) {
-  //   return this.usersService.createUser(user);
-  // }
 
   @Put(':id')
   @UseGuards(AuthGuard)

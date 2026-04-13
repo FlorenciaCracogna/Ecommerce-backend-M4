@@ -7,6 +7,7 @@ import { UsersRepository } from '../users/users.repository';
 import * as bcrypt from 'bcrypt';
 import { SignUpUserDto } from './dto/SignUpUser.dto';
 import { JwtService } from '@nestjs/jwt';
+import { Role } from './enums/roles.enum';
 
 @Injectable()
 export class AuthService {
@@ -31,7 +32,6 @@ export class AuthService {
         'Los campos de contraseña y confirmar contraseña no coinciden',
       );
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const hashedPassword: string = await bcrypt.hash(password, 10);
 
     return await this.usersRepository.createUser({
@@ -48,13 +48,13 @@ export class AuthService {
       throw new UnauthorizedException('Correo o contraseña son incorrectos');
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const validPassword = await bcrypt.compare(password, foundUser.password);
     if (!validPassword)
       throw new UnauthorizedException('Correo o contraseña son incorrectos');
 
     const payload = {
       id: foundUser.id,
+      roles: foundUser.isAdmin ? [Role.Admin] : [Role.User],
     };
     const token = this.jwtService.sign(payload);
 
