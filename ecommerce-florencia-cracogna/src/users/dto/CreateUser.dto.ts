@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsEmail,
@@ -14,11 +15,20 @@ export class CreateUserDto {
   @Length(3, 80, {
     message: 'El nombre debe tener entre 3 y 80 caracteres',
   })
+  @ApiProperty({
+    description:
+      'Este campo debe incluir Nombre y Apellido, y tener tener entre 3 y 80 caracteres',
+    example: 'Juan Pérez',
+  })
   name!: string;
 
   @IsNotEmpty({ message: 'El email es obligatorio' })
   @IsString({ message: 'El email debe ser un texto' })
   @IsEmail({}, { message: 'El email debe tener un formato válido' })
+  @ApiProperty({
+    description: 'El correo debe ser una dirección de correo válida',
+    example: 'example@mail.com',
+  })
   email!: string;
 
   @IsNotEmpty({ message: 'La contraseña es obligatoria' })
@@ -30,12 +40,20 @@ export class CreateUserDto {
     message:
       'La contraseña debe tener al menos una minúscula, una mayúscula, un número y un caracter especial (!@#$%^&*)',
   })
+  @ApiProperty({
+    description:
+      'La contraseña debe tener entre 8 y 15 caracteres, y contener al menos una minúscula, una mayúscula, un número y un caracter especial (!@#$%^&*)',
+  })
   password!: string;
 
   @IsNotEmpty({ message: 'La dirección es obligatoria' })
   @IsString({ message: 'La dirección debe ser un texto' })
   @Length(3, 80, {
     message: 'La dirección debe tener entre 3 y 80 caracteres',
+  })
+  @ApiProperty({
+    description: 'La dirección debe tener entre 3 y 80 caracteres',
+    example: 'Calle Falsa 123',
   })
   address!: string;
 
@@ -45,6 +63,11 @@ export class CreateUserDto {
     { allowInfinity: false, allowNaN: false },
     { message: 'El teléfono debe ser un número' },
   )
+  @ApiProperty({
+    description:
+      'El teléfono debe tener solo números y como mínimo 10 caracteres',
+    example: '3624123456',
+  })
   phone!: number;
 
   @IsNotEmpty({ message: 'El país es obligatorio' })
@@ -52,12 +75,20 @@ export class CreateUserDto {
   @Length(5, 20, {
     message: 'El país debe tener entre 5 y 20 caracteres',
   })
+  @ApiProperty({
+    description: 'El país debe tener entre 5 y 20 caracteres',
+    example: 'Argentina',
+  })
   country!: string;
 
   @IsNotEmpty({ message: 'La ciudad es obligatoria' })
   @IsString({ message: 'La ciudad debe ser un texto' })
   @Length(5, 20, {
     message: 'La ciudad debe tener entre 5 y 20 caracteres',
+  })
+  @ApiProperty({
+    description: 'La ciudad debe tener entre 5 y 20 caracteres',
+    example: 'Resistencia',
   })
   city!: string;
 }

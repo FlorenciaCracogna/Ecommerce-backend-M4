@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsNumber, IsOptional, IsString, Length } from 'class-validator';
 
@@ -7,6 +8,10 @@ export class UpdateUserDto {
   @Length(3, 80, {
     message: 'La dirección debe tener entre 3 y 80 caracteres',
   })
+  @ApiProperty({
+    description: 'La dirección debe tener entre 3 y 80 caracteres',
+    example: 'Calle Falsa 123',
+  })
   address!: string;
 
   @IsOptional()
@@ -15,6 +20,11 @@ export class UpdateUserDto {
     { allowInfinity: false, allowNaN: false },
     { message: 'El teléfono debe ser un número' },
   )
+  @ApiProperty({
+    description:
+      'El teléfono debe tener solo números y como mínimo 10 caracteres',
+    example: '3624123456',
+  })
   phone!: number;
 
   @IsOptional()
@@ -22,12 +32,20 @@ export class UpdateUserDto {
   @Length(5, 20, {
     message: 'El país debe tener entre 5 y 20 caracteres',
   })
+  @ApiProperty({
+    description: 'El país debe tener entre 5 y 20 caracteres',
+    example: 'Argentina',
+  })
   country!: string;
 
   @IsOptional()
   @IsString({ message: 'La ciudad debe ser un texto' })
   @Length(5, 20, {
     message: 'La ciudad debe tener entre 5 y 20 caracteres',
+  })
+  @ApiProperty({
+    description: 'La ciudad debe tener entre 5 y 20 caracteres',
+    example: 'Resistencia',
   })
   city!: string;
 }

@@ -17,6 +17,7 @@ import { UpdateUserDto } from './dto/UpdateUser.dto';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../decorators/roles.decorator';
 import { Role } from '../auth/enums/roles.enum';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('users')
 export class UsersController {
@@ -25,6 +26,7 @@ export class UsersController {
   @Get()
   @Roles(Role.Admin)
   @UseGuards(AuthGuard, RolesGuard)
+  @ApiBearerAuth()
   getUsers(@Query('page') page?: string, @Query('limit') limit?: string) {
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
@@ -37,12 +39,14 @@ export class UsersController {
 
   @Get(':id')
   @UseGuards(AuthGuard)
+  @ApiBearerAuth()
   getUserById(@Param('id', ParseUUIDPipe) id: string) {
     return this.usersService.getUserById(id);
   }
 
   @Put(':id')
   @UseGuards(AuthGuard)
+  @ApiBearerAuth()
   updateUser(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() userData: UpdateUserDto,
@@ -52,6 +56,7 @@ export class UsersController {
 
   @Delete(':id')
   @UseGuards(AuthGuard)
+  @ApiBearerAuth()
   deleteUser(@Param('id', ParseUUIDPipe) id: string) {
     return this.usersService.deleteUser(id);
   }
