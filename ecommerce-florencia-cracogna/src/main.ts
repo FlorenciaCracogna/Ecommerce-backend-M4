@@ -22,7 +22,7 @@ async function bootstrap() {
     .setDescription(
       'Esta es una API construida con Nest para ser empleada en el Proyecto Integrador del Módulo 4 de Henry, en la especialidad de Backend',
     )
-    .setVersion('1.0')
+    .setVersion('1.0.0')
     .addBearerAuth()
     .build();
 

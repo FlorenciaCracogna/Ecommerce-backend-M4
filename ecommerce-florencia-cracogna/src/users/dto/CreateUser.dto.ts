@@ -18,7 +18,7 @@ export class CreateUserDto {
   @ApiProperty({
     description:
       'Este campo debe incluir Nombre y Apellido, y tener tener entre 3 y 80 caracteres',
-    example: 'Juan Pérez',
+    example: 'Test 01',
   })
   name!: string;
 
@@ -27,7 +27,7 @@ export class CreateUserDto {
   @IsEmail({}, { message: 'El email debe tener un formato válido' })
   @ApiProperty({
     description: 'El correo debe ser una dirección de correo válida',
-    example: 'example@mail.com',
+    example: 'test01@mail.com',
   })
   email!: string;
 
@@ -43,6 +43,7 @@ export class CreateUserDto {
   @ApiProperty({
     description:
       'La contraseña debe tener entre 8 y 15 caracteres, y contener al menos una minúscula, una mayúscula, un número y un caracter especial (!@#$%^&*)',
+    example: 'Test123!',
   })
   password!: string;
 
@@ -53,7 +54,7 @@ export class CreateUserDto {
   })
   @ApiProperty({
     description: 'La dirección debe tener entre 3 y 80 caracteres',
-    example: 'Calle Falsa 123',
+    example: 'TestAddress 123',
   })
   address!: string;
 
@@ -77,7 +78,7 @@ export class CreateUserDto {
   })
   @ApiProperty({
     description: 'El país debe tener entre 5 y 20 caracteres',
-    example: 'Argentina',
+    example: 'TestCountry',
   })
   country!: string;
 
@@ -88,7 +89,7 @@ export class CreateUserDto {
   })
   @ApiProperty({
     description: 'La ciudad debe tener entre 5 y 20 caracteres',
-    example: 'Resistencia',
+    example: 'TestCity',
   })
   city!: string;
 }

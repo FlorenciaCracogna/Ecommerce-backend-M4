@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Order } from '../../orders/entities/orders.entity';
 import { Product } from '../../products/entities/products.entity';
 import {
@@ -15,6 +16,10 @@ import {
 })
 export class OrderDetail {
   @PrimaryGeneratedColumn('uuid')
+  @ApiProperty({
+    description: 'El id debe ser de tipo UUID versión 4',
+    example: '...',
+  })
   id!: string;
 
   @Column({
@@ -22,6 +27,10 @@ export class OrderDetail {
     precision: 10,
     scale: 2,
     nullable: false,
+  })
+  @ApiProperty({
+    description: 'Debe ser un número decimal de hasta 10 dígitos',
+    example: '50.00',
   })
   price!: number;
 

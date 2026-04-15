@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/CreateUser.dto';
 import { UpdateUserDto } from './dto/UpdateUser.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -28,12 +32,13 @@ export class UsersRepository {
       country: user.country,
       city: user.city,
       isAdmin: user.isAdmin,
+      isActive: user.isActive,
     }));
   }
 
   async getUserById(id: string) {
     const user = await this.usersOrmRepository.findOne({
-      where: { id },
+      where: { id, isActive: true },
       relations: {
         orders: true,
       },
@@ -81,7 +86,7 @@ export class UsersRepository {
 
   async updateUser(id: string, userData: UpdateUserDto) {
     const user = await this.usersOrmRepository.findOne({
-      where: { id },
+      where: { id, isActive: true },
     });
     if (!user) {
       throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
@@ -97,8 +102,11 @@ export class UsersRepository {
     if (!user) {
       throw new NotFoundException(`Usuario con id: ${id} no encontrado`);
     }
+    if (!user.isActive) {
+      throw new BadRequestException('El usuario ya está desactivado');
+    }
 
-    // user.isActive = false;
+    user.isActive = false;
 
     await this.usersOrmRepository.save(user);
 

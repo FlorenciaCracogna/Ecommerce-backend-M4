@@ -36,6 +36,31 @@ export class OrdersRepository {
           products: true,
         },
       },
+      select: {
+        id: true,
+        date: true,
+        user: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          country: true,
+          address: true,
+          city: true,
+        },
+        orderDetail: {
+          id: true,
+          price: true,
+          products: {
+            id: true,
+            name: true,
+            description: true,
+            price: true,
+            stock: true,
+            imgUrl: true,
+          },
+        },
+      },
     });
 
     if (!order) {

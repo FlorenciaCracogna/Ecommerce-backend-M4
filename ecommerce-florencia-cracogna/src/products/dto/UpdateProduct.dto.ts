@@ -43,7 +43,7 @@ export class UpdateProductDto {
   @IsUUID('4', { message: 'El id de la categoría debe ser un UUID válido' })
   @ApiProperty({
     description: 'El id debe ser de tipo UUID versión 4',
-    example: '9c817786-4d97-4ca5-bf28-33c42c0929d1',
+    example: '...',
   })
   categoryId?: string;
 }

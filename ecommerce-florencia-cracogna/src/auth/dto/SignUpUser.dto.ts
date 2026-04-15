@@ -23,6 +23,7 @@ export class SignUpUserDto extends PickType(CreateUserDto, [
   @ApiProperty({
     description:
       'El campo confirmar contraseña debe coincidir con el campo de contraseña',
+    example: 'Test123!',
   })
   confirmPassword!: string;
 }

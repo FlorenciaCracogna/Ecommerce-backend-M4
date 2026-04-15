@@ -17,6 +17,8 @@ export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
   @Get()
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth()
   getAllOrder() {
     return this.ordersService.getAllOrder();
   }

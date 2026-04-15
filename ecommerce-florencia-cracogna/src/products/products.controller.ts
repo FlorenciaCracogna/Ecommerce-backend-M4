@@ -17,13 +17,25 @@ import { UpdateProductDto } from './dto/UpdateProduct.dto';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../decorators/roles.decorator';
 import { Role } from '../auth/enums/roles.enum';
-import { ApiBearerAuth } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
 
 @Controller('products')
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Get()
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    type: String,
+    description: 'Número de página',
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    type: String,
+    description: 'Cantidad de registros por página',
+  })
   getAllProducts(@Query('page') page?: string, @Query('limit') limit?: string) {
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
@@ -40,7 +52,8 @@ export class ProductsController {
   }
 
   @Post()
-  @UseGuards(AuthGuard)
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   @ApiBearerAuth()
   createProduct(@Body() product: CreateProductDto) {
     return this.productsService.createProduct(product);

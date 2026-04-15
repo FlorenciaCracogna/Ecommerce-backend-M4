@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { SeedProduct } from './dto/ProductSeeder.dto';
 import { CreateProductDto } from './dto/CreateProduct.dto';
 import { UpdateProductDto } from './dto/UpdateProduct.dto';
@@ -20,6 +24,7 @@ export class ProductsRepository {
   async getAllProducts(validPage: number, validLimit: number) {
     const skip = (validPage - 1) * validLimit;
     const products = await this.productsOrmRepository.find({
+      where: { isActive: true },
       relations: {
         category: true,
       },
@@ -27,12 +32,19 @@ export class ProductsRepository {
       take: validLimit,
     });
 
-    return products;
+    return products.map((product) => ({
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      stock: product.stock,
+      imgUrl: product.imgUrl,
+    }));
   }
 
   async getProductById(id: string) {
     const product = await this.productsOrmRepository.findOne({
-      where: { id },
+      where: { id, isActive: true },
     });
     if (!product) {
       throw new NotFoundException(`Producto con id: ${id} no encontrado`);
@@ -63,7 +75,7 @@ export class ProductsRepository {
 
   async updateProduct(id: string, productData: UpdateProductDto) {
     const product = await this.productsOrmRepository.findOne({
-      where: { id },
+      where: { id, isActive: true },
     });
 
     if (!product) {
@@ -83,7 +95,11 @@ export class ProductsRepository {
       throw new NotFoundException(`Producto con id: ${id} no encontrado`);
     }
 
-    // product.isActive = false;
+    if (!product.isActive) {
+      throw new BadRequestException('El producto ya esta desactivado');
+    }
+
+    product.isActive = false;
 
     await this.productsOrmRepository.save(product);
 

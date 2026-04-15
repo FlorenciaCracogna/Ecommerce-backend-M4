@@ -17,16 +17,29 @@ import { UpdateUserDto } from './dto/UpdateUser.dto';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../decorators/roles.decorator';
 import { Role } from '../auth/enums/roles.enum';
-import { ApiBearerAuth } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
+  @ApiBearerAuth()
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    type: String,
+    description: 'Número de página',
+  })
+  @ApiBearerAuth()
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    type: String,
+    description: 'Cantidad de registros por página',
+  })
   @Roles(Role.Admin)
   @UseGuards(AuthGuard, RolesGuard)
-  @ApiBearerAuth()
   getUsers(@Query('page') page?: string, @Query('limit') limit?: string) {
     const pageNumber = Number(page);
     const limitNumber = Number(limit);

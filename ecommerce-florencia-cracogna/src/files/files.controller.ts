@@ -13,13 +13,58 @@ import { FilesService } from './files.service';
 import { FileInterceptor } from '@nestjs/platform-express';
 import multer from 'multer';
 import { AuthGuard } from '../auth/guards/auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../decorators/roles.decorator';
+import { Role } from '../auth/enums/roles.enum';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiConsumes,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+} from '@nestjs/swagger';
 
 @Controller('files')
 export class FilesController {
   constructor(private readonly filesService: FilesService) {}
 
   @Put('uploadImage/:id')
-  @UseGuards(AuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Carga imágen de un producto, a través de Cloudinary',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Id del producto a modificar',
+    type: String,
+  })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        file: {
+          type: 'string',
+          format: 'binary',
+        },
+      },
+    },
+  })
+  @ApiResponse({
+    status: 201,
+    description: 'Imágen cargada correctamente',
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Error al cargar imágen',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'No encontró producto con el id enviado',
+  })
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   @UseInterceptors(
     FileInterceptor('file', {
       storage: multer.memoryStorage(),

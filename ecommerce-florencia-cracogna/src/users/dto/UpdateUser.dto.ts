@@ -10,7 +10,7 @@ export class UpdateUserDto {
   })
   @ApiProperty({
     description: 'La dirección debe tener entre 3 y 80 caracteres',
-    example: 'Calle Falsa 123',
+    example: 'TestAddress 123',
   })
   address!: string;
 
@@ -34,7 +34,7 @@ export class UpdateUserDto {
   })
   @ApiProperty({
     description: 'El país debe tener entre 5 y 20 caracteres',
-    example: 'Argentina',
+    example: 'TestCountry',
   })
   country!: string;
 
@@ -45,7 +45,7 @@ export class UpdateUserDto {
   })
   @ApiProperty({
     description: 'La ciudad debe tener entre 5 y 20 caracteres',
-    example: 'Resistencia',
+    example: 'TestCity',
   })
   city!: string;
 }

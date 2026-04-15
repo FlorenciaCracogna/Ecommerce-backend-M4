@@ -15,9 +15,6 @@ export class AuthService {
     private readonly usersRepository: UsersRepository,
     private readonly jwtService: JwtService,
   ) {}
-  getAuths() {
-    return 'Acá podes ver todas las autenticaciones';
-  }
 
   async signUp(userData: SignUpUserDto) {
     const { email, password, confirmPassword, ...restUserData } = userData;
