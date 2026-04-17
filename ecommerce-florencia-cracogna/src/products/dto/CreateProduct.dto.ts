@@ -15,6 +15,7 @@ export class CreateProductDto {
   @IsString({ message: 'El nombre debe ser un texto' })
   @ApiProperty({
     description: 'El nombre del producto debe tener al menos 3 caracteres',
+    example: 'Producto Test',
   })
   name!: string;
 
@@ -23,6 +24,7 @@ export class CreateProductDto {
   @ApiProperty({
     description:
       'La descripción del producto debe tener al menos 20 caracteres',
+    example: 'Descripción producto Test',
   })
   description!: string;
 

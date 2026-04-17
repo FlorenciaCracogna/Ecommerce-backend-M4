@@ -16,7 +16,7 @@ export class UpdateProductDto {
   @Min(0, { message: 'El precio no puede ser negativo' })
   @ApiProperty({
     description: 'El precio debe ser un número positivo y decimal',
-    example: '50.00',
+    example: '100.00',
   })
   price?: number;
 
@@ -26,7 +26,7 @@ export class UpdateProductDto {
   @Min(0, { message: 'El stock no puede ser negativo' })
   @ApiProperty({
     description: 'El stock debe ser un número entero y positivo',
-    example: '10',
+    example: '20',
   })
   stock?: number;
 
