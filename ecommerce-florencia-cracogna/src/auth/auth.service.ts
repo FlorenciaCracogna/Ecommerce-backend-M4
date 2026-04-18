@@ -8,6 +8,7 @@ import * as bcrypt from 'bcrypt';
 import { SignUpUserDto } from './dto/SignUpUser.dto';
 import { JwtService } from '@nestjs/jwt';
 import { Role } from './enums/roles.enum';
+import { CreateUserDto } from '../users/dto/CreateUser.dto';
 
 @Injectable()
 export class AuthService {
@@ -16,7 +17,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async signUp(userData: SignUpUserDto) {
+  async signUp(userData: SignUpUserDto): Promise<Partial<CreateUserDto>> {
     const { email, password, confirmPassword, ...restUserData } = userData;
     const foundUser = await this.usersRepository.getUserByEmail(email);
     if (foundUser)
@@ -38,7 +39,10 @@ export class AuthService {
     });
   }
 
-  async signIn(email: string, password: string) {
+  async signIn(
+    email: string,
+    password: string,
+  ): Promise<{ message: string; token: string }> {
     const foundUser = await this.usersRepository.getUserByEmail(email);
 
     if (!foundUser) {

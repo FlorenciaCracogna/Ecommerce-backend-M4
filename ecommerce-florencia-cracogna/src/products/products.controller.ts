@@ -18,6 +18,8 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../decorators/roles.decorator';
 import { Role } from '../auth/enums/roles.enum';
 import { ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
+import { GetProductsResponseDto } from './dto/GetProductsResponse.dto';
+import { Product } from './entities/products.entity';
 
 @Controller('products')
 export class ProductsController {
@@ -36,7 +38,10 @@ export class ProductsController {
     type: String,
     description: 'Cantidad de registros por página',
   })
-  getAllProducts(@Query('page') page?: string, @Query('limit') limit?: string) {
+  getAllProducts(
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
+  ): Promise<GetProductsResponseDto[]> {
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
 
@@ -47,7 +52,7 @@ export class ProductsController {
   }
 
   @Get(':id')
-  getProductById(@Param('id', ParseUUIDPipe) id: string) {
+  getProductById(@Param('id', ParseUUIDPipe) id: string): Promise<Product> {
     return this.productsService.getProductsById(id);
   }
 
@@ -55,12 +60,12 @@ export class ProductsController {
   @Roles(Role.Admin)
   @UseGuards(AuthGuard, RolesGuard)
   @ApiBearerAuth()
-  createProduct(@Body() product: CreateProductDto) {
+  createProduct(@Body() product: CreateProductDto): Promise<Product> {
     return this.productsService.createProduct(product);
   }
 
   @Post('seeder')
-  seedProducts() {
+  seedProducts(): Promise<Product[]> {
     return this.productsService.addProducts();
   }
 
@@ -71,14 +76,16 @@ export class ProductsController {
   updateProduct(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() productData: UpdateProductDto,
-  ) {
+  ): Promise<string> {
     return this.productsService.updateProduct(id, productData);
   }
 
   @Delete(':id')
   @UseGuards(AuthGuard)
   @ApiBearerAuth()
-  deleteProduct(@Param('id', ParseUUIDPipe) id: string) {
+  deleteProduct(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<{ message: string }> {
     return this.productsService.deleteProduct(id);
   }
 }

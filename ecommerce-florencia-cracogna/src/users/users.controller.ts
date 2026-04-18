@@ -18,6 +18,8 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../decorators/roles.decorator';
 import { Role } from '../auth/enums/roles.enum';
 import { ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
+import { User } from './entities/user.entity';
+import { GetUserByIdResponseDto } from './dto/GetUserByIdResponse.dto';
 
 @Controller('users')
 export class UsersController {
@@ -40,7 +42,10 @@ export class UsersController {
   })
   @Roles(Role.Admin)
   @UseGuards(AuthGuard, RolesGuard)
-  getUsers(@Query('page') page?: string, @Query('limit') limit?: string) {
+  getUsers(
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
+  ): Promise<Partial<User>[]> {
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
 
@@ -53,7 +58,9 @@ export class UsersController {
   @Get(':id')
   @UseGuards(AuthGuard)
   @ApiBearerAuth()
-  getUserById(@Param('id', ParseUUIDPipe) id: string) {
+  getUserById(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<GetUserByIdResponseDto> {
     return this.usersService.getUserById(id);
   }
 
@@ -63,14 +70,16 @@ export class UsersController {
   updateUser(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() userData: UpdateUserDto,
-  ) {
+  ): Promise<string> {
     return this.usersService.updateUser(id, userData);
   }
 
   @Delete(':id')
   @UseGuards(AuthGuard)
   @ApiBearerAuth()
-  deleteUser(@Param('id', ParseUUIDPipe) id: string) {
+  deleteUser(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<{ message: string }> {
     return this.usersService.deleteUser(id);
   }
 }

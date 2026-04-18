@@ -8,6 +8,7 @@ import { UpdateUserDto } from './dto/UpdateUser.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
+import { GetUserByIdResponseDto } from './dto/GetUserByIdResponse.dto';
 
 @Injectable()
 export class UsersRepository {
@@ -16,7 +17,10 @@ export class UsersRepository {
     private readonly usersOrmRepository: Repository<User>,
   ) {}
 
-  async getAllUsers(validPage: number, validLimit: number) {
+  async getAllUsers(
+    validPage: number,
+    validLimit: number,
+  ): Promise<Partial<User>[]> {
     const skip = (validPage - 1) * validLimit;
     const users: User[] = await this.usersOrmRepository.find({
       skip,
@@ -36,7 +40,7 @@ export class UsersRepository {
     }));
   }
 
-  async getUserById(id: string) {
+  async getUserById(id: string): Promise<GetUserByIdResponseDto> {
     const user = await this.usersOrmRepository.findOne({
       where: { id, isActive: true },
       relations: {
@@ -63,14 +67,14 @@ export class UsersRepository {
     };
   }
 
-  async getUserByEmail(email: string) {
+  async getUserByEmail(email: string): Promise<User | null> {
     const user = await this.usersOrmRepository.findOne({
       where: { email },
     });
     return user;
   }
 
-  async createUser(userData: CreateUserDto) {
+  async createUser(userData: CreateUserDto): Promise<Partial<User>> {
     const newUser = this.usersOrmRepository.create(userData);
     const savedUser = await this.usersOrmRepository.save(newUser);
     return {
@@ -84,7 +88,7 @@ export class UsersRepository {
     };
   }
 
-  async updateUser(id: string, userData: UpdateUserDto) {
+  async updateUser(id: string, userData: UpdateUserDto): Promise<string> {
     const user = await this.usersOrmRepository.findOne({
       where: { id, isActive: true },
     });
@@ -95,7 +99,7 @@ export class UsersRepository {
     return id;
   }
 
-  async deleteUser(id: string) {
+  async deleteUser(id: string): Promise<{ message: string }> {
     const user = await this.usersOrmRepository.findOne({
       where: { id },
     });

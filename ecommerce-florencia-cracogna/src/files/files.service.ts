@@ -12,7 +12,10 @@ export class FilesService {
     private readonly productsOrmRepository: Repository<Product>,
   ) {}
 
-  async uploadImage(productId: string, file: Express.Multer.File) {
+  async uploadImage(
+    productId: string,
+    file: Express.Multer.File,
+  ): Promise<Product> {
     const product = await this.productsOrmRepository.findOneBy({
       id: productId,
     });
@@ -28,6 +31,15 @@ export class FilesService {
       imgUrl: response.secure_url,
     });
 
-    return this.productsOrmRepository.findOneBy({ id: productId });
+    const updateProduct = await this.productsOrmRepository.findOneBy({
+      id: productId,
+    });
+
+    if (!updateProduct) {
+      throw new NotFoundException(
+        `Producto con id ${productId} no encontrado luego de actualizar`,
+      );
+    }
+    return updateProduct;
   }
 }

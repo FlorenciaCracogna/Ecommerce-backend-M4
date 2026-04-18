@@ -10,11 +10,11 @@ export class CategoriesRepository {
     private readonly categoriesOrmRepository: Repository<Category>,
   ) {}
 
-  async getCategories() {
+  async getCategories(): Promise<Category[]> {
     return await this.categoriesOrmRepository.find();
   }
 
-  async addCategories(names: string[]) {
+  async addCategories(names: string[]): Promise<Category[]> {
     const existingCategories = await this.categoriesOrmRepository.find({
       where: {
         name: In(names),
@@ -28,9 +28,7 @@ export class CategoriesRepository {
       .map((name) => this.categoriesOrmRepository.create({ name }));
 
     if (!newCategories.length) {
-      return {
-        message: 'No se agregaron categorías porque ya estaban creadas',
-      };
+      return [];
     }
 
     return await this.categoriesOrmRepository.save(newCategories);

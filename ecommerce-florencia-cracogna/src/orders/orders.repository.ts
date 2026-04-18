@@ -6,6 +6,7 @@ import { In, Repository } from 'typeorm';
 import { User } from '../users/entities/user.entity';
 import { Product } from '../products/entities/products.entity';
 import { OrderDetail } from '../orderDetails/entities/orderDetails.entity';
+import { AddOrderResponseDto } from './dto/AddOrderResponse.dto';
 
 @Injectable()
 export class OrdersRepository {
@@ -23,11 +24,11 @@ export class OrdersRepository {
     private readonly orderDetailsOrmRepository: Repository<OrderDetail>,
   ) {}
 
-  async getAllOrder() {
+  async getAllOrder(): Promise<Order[]> {
     return await this.ordersOrmRepository.find();
   }
 
-  async getOrderById(id: string) {
+  async getOrderById(id: string): Promise<Order> {
     const order = await this.ordersOrmRepository.findOne({
       where: { id },
       relations: {
@@ -70,7 +71,7 @@ export class OrdersRepository {
     return order;
   }
 
-  async addOrder(orderData: CreateOrderDto) {
+  async addOrder(orderData: CreateOrderDto): Promise<AddOrderResponseDto> {
     const { userId, products } = orderData;
 
     const user = await this.usersOrmRepository.findOne({

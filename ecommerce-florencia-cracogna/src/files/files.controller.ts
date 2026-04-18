@@ -4,6 +4,7 @@ import {
   MaxFileSizeValidator,
   Param,
   ParseFilePipe,
+  ParseUUIDPipe,
   Put,
   UploadedFile,
   UseGuards,
@@ -24,6 +25,7 @@ import {
   ApiParam,
   ApiResponse,
 } from '@nestjs/swagger';
+import { Product } from '../products/entities/products.entity';
 
 @Controller('files')
 export class FilesController {
@@ -52,7 +54,7 @@ export class FilesController {
     },
   })
   @ApiResponse({
-    status: 201,
+    status: 200,
     description: 'Imágen cargada correctamente',
   })
   @ApiResponse({
@@ -71,7 +73,7 @@ export class FilesController {
     }),
   )
   uploadImage(
-    @Param('id') productId: string,
+    @Param('id', ParseUUIDPipe) productId: string,
     @UploadedFile(
       new ParseFilePipe({
         validators: [
@@ -86,7 +88,7 @@ export class FilesController {
       }),
     )
     file: Express.Multer.File,
-  ) {
+  ): Promise<Product> {
     return this.filesService.uploadImage(productId, file);
   }
 }

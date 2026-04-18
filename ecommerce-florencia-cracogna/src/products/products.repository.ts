@@ -10,6 +10,7 @@ import { Product } from './entities/products.entity';
 import { In, Repository } from 'typeorm';
 import { Category } from '../categories/entities/categories.entity';
 import { InjectRepository } from '@nestjs/typeorm';
+import { GetProductsResponseDto } from './dto/GetProductsResponse.dto';
 
 @Injectable()
 export class ProductsRepository {
@@ -21,7 +22,10 @@ export class ProductsRepository {
     private readonly categoriesOrmRepository: Repository<Category>,
   ) {}
 
-  async getAllProducts(validPage: number, validLimit: number) {
+  async getAllProducts(
+    validPage: number,
+    validLimit: number,
+  ): Promise<GetProductsResponseDto[]> {
     const skip = (validPage - 1) * validLimit;
     const products = await this.productsOrmRepository.find({
       where: { isActive: true },
@@ -42,7 +46,7 @@ export class ProductsRepository {
     }));
   }
 
-  async getProductById(id: string) {
+  async getProductById(id: string): Promise<Product> {
     const product = await this.productsOrmRepository.findOne({
       where: { id, isActive: true },
     });
@@ -52,7 +56,7 @@ export class ProductsRepository {
     return product;
   }
 
-  async createProduct(product: CreateProductDto) {
+  async createProduct(product: CreateProductDto): Promise<Product> {
     const category = await this.categoriesOrmRepository.findOne({
       where: { id: product.categoryId },
     });
@@ -73,7 +77,10 @@ export class ProductsRepository {
     return await this.productsOrmRepository.save(newProduct);
   }
 
-  async updateProduct(id: string, productData: UpdateProductDto) {
+  async updateProduct(
+    id: string,
+    productData: UpdateProductDto,
+  ): Promise<string> {
     const product = await this.productsOrmRepository.findOne({
       where: { id, isActive: true },
     });
@@ -86,7 +93,7 @@ export class ProductsRepository {
     return id;
   }
 
-  async deleteProduct(id: string) {
+  async deleteProduct(id: string): Promise<{ message: string }> {
     const product = await this.productsOrmRepository.findOne({
       where: { id },
     });
@@ -106,7 +113,7 @@ export class ProductsRepository {
     return { message: `Producto con id: ${id} desactivado correctamente` };
   }
 
-  async addProducts(productsData: SeedProduct[]) {
+  async addProducts(productsData: SeedProduct[]): Promise<Product[]> {
     const names = productsData.map((product) => product.name);
 
     const existingProducts = await this.productsOrmRepository.find({
@@ -139,11 +146,9 @@ export class ProductsRepository {
       productsToSave.push(newProduct);
     }
     if (!productsToSave.length) {
-      return {
-        message:
-          'No se agregaron productos porque ya estaban creados o no tenían categoría válida',
-      };
+      return [];
     }
+
     return await this.productsOrmRepository.save(productsToSave);
   }
 }

@@ -5,7 +5,17 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { Request } from 'express';
 import { Observable } from 'rxjs';
+
+interface JwtPayload {
+  id: string;
+  roles: string[];
+}
+
+interface AuthRequest extends Request {
+  user: JwtPayload;
+}
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -13,24 +23,19 @@ export class AuthGuard implements CanActivate {
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const request = context.switchToHttp().getRequest();
+    const request = context.switchToHttp().getRequest<AuthRequest>();
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const authHeader = request.headers['authorization'];
     if (!authHeader) return false;
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const [type, token] = authHeader.split(' ');
     if (type !== 'Bearer' || !token) return false;
 
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
-      const payload = this.jwtService.verify(token, {
+      const payload = this.jwtService.verify<JwtPayload>(token, {
         secret: process.env.JWT_SERVICE,
       });
 
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       request.user = payload;
 
       return true;
