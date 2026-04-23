@@ -27,17 +27,7 @@ export class UsersRepository {
       take: validLimit,
     });
 
-    return users.map((user) => ({
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      address: user.address,
-      phone: user.phone,
-      country: user.country,
-      city: user.city,
-      isAdmin: user.isAdmin,
-      isActive: user.isActive,
-    }));
+    return users;
   }
 
   async getUserById(id: string): Promise<GetUserByIdResponseDto> {

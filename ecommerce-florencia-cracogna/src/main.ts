@@ -11,9 +11,9 @@ async function bootstrap() {
 
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true, //elimina las propiedades que no esten en DTOs
-      forbidNonWhitelisted: true, //lanza un error si hay propiedades de más
-      transform: true, //permite conviertir los tipos de string a number
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
     }),
   );
 

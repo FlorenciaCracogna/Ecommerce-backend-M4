@@ -130,6 +130,7 @@ export class OrdersRepository {
       date: savedOrder.date,
       user: {
         id: user.id,
+        name: user.name,
       },
       orderDetail: {
         id: savedOrderDetail.id,

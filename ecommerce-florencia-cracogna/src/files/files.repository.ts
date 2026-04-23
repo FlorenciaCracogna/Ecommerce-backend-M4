@@ -12,8 +12,7 @@ export class FilesRepository {
           if (error) {
             console.error('ERROR REAL DE CLOUDINARY:', error);
             return reject(new Error(JSON.stringify(error)));
-          }
-          if (!result) {
+          } else if (!result) {
             return reject(new Error('Cloudinary no devolvió resultado'));
           } else {
             resolve(result);

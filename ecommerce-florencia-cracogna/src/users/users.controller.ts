@@ -9,6 +9,7 @@ import {
   Put,
   Query,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard } from '../auth/guards/auth.guard';
@@ -20,6 +21,7 @@ import { Role } from '../auth/enums/roles.enum';
 import { ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
 import { User } from './entities/user.entity';
 import { GetUserByIdResponseDto } from './dto/GetUserByIdResponse.dto';
+import { ExcludePasswordInterceptor } from '../interceptors/ExcludePassword.interceptor';
 
 @Controller('users')
 export class UsersController {
@@ -33,7 +35,6 @@ export class UsersController {
     type: String,
     description: 'Número de página',
   })
-  @ApiBearerAuth()
   @ApiQuery({
     name: 'limit',
     required: false,
@@ -42,6 +43,7 @@ export class UsersController {
   })
   @Roles(Role.Admin)
   @UseGuards(AuthGuard, RolesGuard)
+  @UseInterceptors(ExcludePasswordInterceptor)
   getUsers(
     @Query('page') page?: string,
     @Query('limit') limit?: string,

@@ -140,6 +140,7 @@ export class ProductsRepository {
         description: productData.description,
         price: productData.price,
         stock: productData.stock,
+        imgUrl: productData.imgUrl,
         category,
       });
 

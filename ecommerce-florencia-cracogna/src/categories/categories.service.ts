@@ -11,9 +11,9 @@ export class CategoriesService {
     return this.categoriesRepository.getCategories();
   }
 
-  async addCategories(): Promise<Category[]> {
+  addCategories(): Promise<Category[]> {
     const categoryNames = productsData.map((product) => product.category);
     const uniqueCategories = [...new Set(categoryNames)];
-    return await this.categoriesRepository.addCategories(uniqueCategories);
+    return this.categoriesRepository.addCategories(uniqueCategories);
   }
 }

@@ -5,6 +5,7 @@ export class AddOrderResponseDto {
 
   user!: {
     id: string;
+    name: string;
   };
 
   orderDetail!: {

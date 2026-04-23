@@ -48,7 +48,6 @@ También se implementa control de roles para restringir ciertos accesos.
 - Gestión de productos y categorías
 - Creación de órdenes
 - Asociación de productos a órdenes
-- Actualización de estado de órdenes
 - Carga de imágenes para productos
 
 ## Precarga de datos

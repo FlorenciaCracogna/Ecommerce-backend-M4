@@ -81,7 +81,8 @@ export class ProductsController {
   }
 
   @Delete(':id')
-  @UseGuards(AuthGuard)
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   @ApiBearerAuth()
   deleteProduct(
     @Param('id', ParseUUIDPipe) id: string,
